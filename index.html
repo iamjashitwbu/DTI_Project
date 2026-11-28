@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-neutral">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PayFlow — Bilingual (English/Hindi) interactive UPI payment prototype with soundbox announcements, red debit warnings, green credit receipts, and Senior Mode.">
+  <title>PayFlow — UPI Payment Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Prototype Banner -->
+  <div class="prototype-banner" role="banner">
+    <div class="prototype-banner-inner">
+      <span class="prototype-dot" aria-hidden="true"></span>
+      <span id="prototype-banner-text">Prototype. No real money is moved.</span>
+    </div>
+  </div>
+
+  <!-- Global Minimal Top Bar -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="#/home" class="brand-link" id="brand-link" aria-label="PayFlow Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="11" fill="currentColor"/>
+            <path d="M10.5 22.5L15.8 17.2C17.2 15.8 19.5 15.8 20.9 17.2L25.5 12.6M25.5 12.6H20.8M25.5 12.6V17.3" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25.5 23.4L20.2 18.1M10.5 13.5H15.2M10.5 13.5V18.2" stroke="white" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13.5" cy="23.5" r="2.2" fill="white" fill-opacity="0.9"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name">PayFlow</span>
+          <span class="brand-tag" id="brand-tag">UPI</span>
+        </span>
+      </a>
+
+      <div class="header-context" id="header-flow-pill" aria-live="polite"></div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle-btn"
+          id="btn-lang-toggle"
+          aria-label="Switch language to Hindi"
+          title="Switch between English and Hindi"
+        >
+          <span id="lang-toggle-text">हिन्दी</span>
+        </button>
+        <button
+          type="button"
+          class="senior-toggle-btn"
+          id="btn-senior-toggle"
+          aria-pressed="false"
+          aria-label="Enable Senior Mode: larger text and high contrast"
+          title="Toggle Senior Mode (large text & high contrast)"
+        >
+          <span class="senior-toggle-glyph" aria-hidden="true">Aa</span>
+          <span class="senior-label" id="senior-toggle-label">Senior</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-theme-toggle"
+          aria-label="Switch to dark mode"
+          title="Toggle light and dark mode"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <a
+          href="#/settings"
+          class="icon-btn"
+          id="nav-settings-btn"
+          aria-label="Settings and demo controls"
+          title="Settings"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Visible Soundbox / Incoming Announcement Banner (renders across any open screen) -->
+  <div id="soundbox-banner-wrap" class="soundbox-banner-wrap" hidden>
+    <div id="soundbox-banner" class="soundbox-banner" role="region" aria-label="Soundbox announcement"></div>
+  </div>
+
+  <!-- Main Responsive Two-Pane / Single-Column Workspace -->
+  <main id="main-content" class="app-shell" data-route="home">
+    <!-- Left Pane: Always visible on >= 768px; visible on mobile for Home & History -->
+    <aside class="overview-pane" id="overview-pane" aria-label="Account overview and transaction history"></aside>
+
+    <!-- Right Pane: Active Payment Flow constrained to ~420px centered card on >= 768px; full-width on mobile -->
+    <section class="flow-pane" id="flow-pane" aria-label="Active payment flow">
+      <div class="flow-card" id="flow-card"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation (< 768px) -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Primary navigation">
+    <a href="#/home" class="bottom-nav-item" data-nav="home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/>
+        <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/>
+      </svg>
+      <span id="bottom-nav-home-label">Home</span>
+    </a>
+    <a href="#/history" class="bottom-nav-item" data-nav="history">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 8v4l3 2"/>
+        <circle cx="12" cy="12" r="9"/>
+      </svg>
+      <span id="bottom-nav-history-label">History</span>
+    </a>
+  </nav>
+
+  <!-- Accessible Live Region & Toast Feedback -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="amount-words.js"></script>
+  <script src="i18n.js"></script>
+  <script src="announcer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
